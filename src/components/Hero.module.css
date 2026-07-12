@@ -1,0 +1,132 @@
+.heroSection {
+  min-height: 100dvh;
+  padding-top: calc(100px + 5vw); /* Accommodate navbar */
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--gap-xl);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-lg);
+  }
+}
+
+.textColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin: 0 0 1.5rem;
+  max-width: 14ch;
+}
+
+.italicText {
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-right: 0.2em; /* italic descender clearance */
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  max-width: 42ch;
+  margin: 0 0 3rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Button-in-Button Architecture */
+.primaryAction {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.4s var(--spring-ease), background 0.3s ease;
+}
+
+.primaryAction:hover {
+  transform: scale(0.98);
+  background: var(--accent-secondary);
+}
+
+.iconCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: transform 0.4s var(--spring-ease);
+}
+
+.primaryAction:hover .iconCircle {
+  transform: translateX(4px) scale(1.05);
+}
+
+/* Image Column - Double Bezel Architecture */
+.imageColumn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(2rem - 0.5rem);
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.image {
+  object-fit: cover;
+}

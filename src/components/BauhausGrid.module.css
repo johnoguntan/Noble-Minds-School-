@@ -1,0 +1,154 @@
+.section {
+  min-height: 100vh;
+  padding: 200px 5vw 100px;
+  background: var(--surface); /* Cream backdrop */
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  max-width: 900px;
+  margin: 0 auto var(--gap-xl);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--gap-md);
+}
+
+.title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: var(--gap-md);
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--fg-muted);
+  line-height: 1.4;
+  max-width: 700px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 300px);
+  gap: var(--gap-md);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Double-Bezel Architecture */
+.cardOuter {
+  background: var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2px; /* Outer hairline */
+  cursor: pointer;
+  will-change: transform;
+}
+
+.cardInner {
+  background: var(--bg);
+  border-radius: calc(var(--radius-lg) - 2px); /* Concentric border radius */
+  height: 100%;
+  width: 100%;
+  padding: var(--gap-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.iconBox {
+  background: var(--surface);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.index {
+  font-family: var(--font-geist-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  opacity: 0.5;
+}
+
+.bottomRow {
+  z-index: 2;
+}
+
+.cardTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--gap-xs);
+}
+
+.cardDesc {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* Asymmetrical Spanning */
+.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.medium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.small {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .small, .medium {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .large, .small, .medium {
+    grid-column: span 1;
+  }
+}

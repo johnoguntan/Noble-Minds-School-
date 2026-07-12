@@ -1,0 +1,114 @@
+.section {
+  min-height: 100vh;
+  padding: 200px 5vw 100px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--gap-xl);
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--gap-md);
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: var(--gap-md);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  perspective: 2500px; /* Crucial for 3D effect */
+  padding: var(--gap-xl) 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Double-Bezel Architecture for the Cards */
+.cardOuter {
+  background: var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2px;
+  transform: translateZ(40px); /* Pushes cards forward slightly in 3D space */
+  transition: transform 0.6s var(--spring-ease), box-shadow 0.6s var(--spring-ease);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.cardInner {
+  background: var(--surface);
+  border-radius: calc(var(--radius-xl) - 2px);
+  padding: var(--gap-xl);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+.cardOuter:hover {
+  transform: translateZ(80px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+.iconBox {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--fg);
+  margin-bottom: var(--gap-xs);
+  letter-spacing: -0.02em;
+}
+
+.cardDesc {
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}

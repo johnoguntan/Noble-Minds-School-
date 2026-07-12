@@ -1,0 +1,132 @@
+.main {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.hero {
+  padding-top: calc(150px + 5vw);
+  padding-bottom: 80px;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.heroText {
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin: 0 0 1.5rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  max-width: 45ch;
+  margin: 0 auto;
+}
+
+.clubsSection {
+  background: var(--bg);
+  padding: 80px 0 120px;
+}
+
+.clubsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-md);
+}
+
+@media (max-width: 1024px) {
+  .clubsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .clubsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clubCard {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.clubCard:hover {
+  transform: translateY(-5px);
+}
+
+.iconBox {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+}
+
+.clubName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+
+.clubDesc {
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.gallerySection {
+  background: var(--surface);
+  padding: 100px 0 0;
+  overflow: hidden;
+}
+
+.galleryHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.galleryTitle {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.gallerySubtitle {
+  font-size: 1.2rem;
+  color: var(--fg-muted);
+}

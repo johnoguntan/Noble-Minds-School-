@@ -1,0 +1,83 @@
+.section {
+  min-height: 100vh;
+  padding: 200px var(--gap-xl) 100px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--gap-xl);
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: var(--gap-md);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.cloudGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--gap-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.cloud {
+  background: white;
+  border-radius: 60px; /* Extremely rounded, cloud-like */
+  padding: var(--gap-xl);
+  border: 4px solid transparent; /* Colored dynamically inline */
+  box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s var(--spring-ease);
+}
+
+.cloud:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.blob {
+  width: 120px;
+  height: 120px;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  margin-bottom: var(--gap-md);
+  animation: morph 8s ease-in-out infinite both alternate;
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+  34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+  67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+}
+
+.cloudTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--fg);
+  margin-bottom: var(--gap-sm);
+  letter-spacing: -0.02em;
+}
+
+.cloudText {
+  color: var(--fg-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}

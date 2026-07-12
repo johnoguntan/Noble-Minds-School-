@@ -1,0 +1,133 @@
+.section {
+  min-height: 100vh;
+  padding: 200px 5vw 100px;
+  background: var(--bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left Column: Sticky Typography */
+.leftCol {
+  position: relative;
+}
+
+.stickyContent {
+  position: sticky;
+  top: 200px; /* Offset for navbar */
+  max-width: 500px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--gap-md);
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: var(--gap-md);
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+/* Right Column: Cascading Cards */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xl);
+  perspective: 2000px; /* For 3D scroll entry */
+  padding-top: 10vh; /* Offset so it cascades interestingly */
+}
+
+.cardOuter {
+  background: var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2px;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.cardInner {
+  background: var(--surface);
+  border-radius: calc(var(--radius-xl) - 2px);
+  padding: var(--gap-xl);
+  height: 100%;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--gap-lg);
+}
+
+.iconBox {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.index {
+  font-family: var(--font-geist-mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+  opacity: 0.3;
+}
+
+.cardTitle {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--gap-sm);
+}
+
+.cardText {
+  font-size: 1.25rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-lg);
+  }
+  
+  .stickyContent {
+    position: relative;
+    top: 0;
+    max-width: 100%;
+    margin-bottom: var(--gap-xl);
+  }
+
+  .rightCol {
+    padding-top: 0;
+    gap: var(--gap-lg);
+  }
+}

@@ -1,0 +1,93 @@
+.section {
+  background: var(--bg);
+  padding: 100px 5vw 200px; /* specific layout padding */
+  width: 100%;
+}
+
+.headerContainer {
+  margin-bottom: var(--gap-xl);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.stackContainer {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh; /* gives room for scrolling */
+  padding-bottom: 20vh;
+}
+
+.cardWrapper {
+  position: relative;
+  width: 100%;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 2.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 50vh; /* Spacing between cards when scrolling */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  will-change: transform, opacity, filter;
+}
+
+.cardWrapper:last-child {
+  margin-bottom: 0;
+}
+
+.cardInner {
+  background: var(--bg);
+  padding: 4rem 5rem;
+  border-radius: calc(2.5rem - 0.5rem);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.quoteIcon {
+  opacity: 0.2;
+  margin-bottom: 2rem;
+}
+
+.quoteText {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin: 0 0 3rem;
+  max-width: 30ch;
+}
+
+.authorMeta {
+  border-left: 2px solid var(--accent-secondary);
+  padding-left: 1rem;
+}
+
+.authorName {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--fg);
+}
+
+.authorRole {
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .cardInner {
+    padding: 2.5rem 2rem;
+  }
+  
+  .quoteText {
+    margin-bottom: 2rem;
+  }
+}

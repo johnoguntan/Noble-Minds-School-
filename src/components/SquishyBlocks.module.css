@@ -1,0 +1,66 @@
+.section {
+  min-height: 100vh;
+  padding: 200px var(--gap-xl) 100px;
+  background: var(--bg);
+}
+
+.header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--gap-xl);
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: var(--gap-md);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--gap-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.block {
+  aspect-ratio: 1;
+  border-radius: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 
+    inset 0 10px 20px rgba(255,255,255,0.4),
+    0 20px 40px rgba(0,0,0,0.1),
+    0 10px 15px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transform-origin: bottom center; /* Very important for the squish effect */
+}
+
+.letter {
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.word {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+  margin-top: var(--gap-xs);
+}

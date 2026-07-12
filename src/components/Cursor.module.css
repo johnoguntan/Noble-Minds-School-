@@ -1,0 +1,51 @@
+.cursor, .follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.cursor {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-tertiary);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.follower {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent-primary);
+  transition: width 0.3s var(--spring-ease), height 0.3s var(--spring-ease), border-color 0.3s ease;
+}
+
+.cursorHover {
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.followerHover {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 200, 0, 0.1);
+  border-color: transparent;
+  backdrop-filter: blur(2px);
+}
+
+/* Hide default cursor only when device supports hover */
+@media (hover: hover) and (pointer: fine) {
+  :global(body) {
+    cursor: none;
+  }
+  :global(a), :global(button) {
+    cursor: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .cursor, .follower {
+    display: none;
+  }
+}

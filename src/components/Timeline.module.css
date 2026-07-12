@@ -1,0 +1,102 @@
+.timelineSection {
+  position: relative;
+  height: 100vh; /* Needs to fill viewport to pin properly */
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden; /* Hide horizontal scrollbar */
+}
+
+.header {
+  position: absolute;
+  top: 15vh;
+  left: 5vw;
+  z-index: 10;
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 800;
+  margin-top: 1rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.trackContainer {
+  margin-top: 10vh; /* Push down below absolute header */
+  width: 100vw;
+  padding-left: 5vw;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content; /* Critical: allows it to overflow horizontally */
+  padding-right: 5vw; /* End padding */
+}
+
+.milestone {
+  position: relative;
+  width: 400px;
+  flex-shrink: 0;
+  padding-top: 60px; /* Space for line and marker */
+}
+
+/* The continuous horizontal line */
+.line {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* The dot on the line */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--bg);
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: 0 0 0 10px var(--surface); /* Cutout effect against the line */
+  z-index: 2;
+}
+
+.content {
+  padding-right: 3rem;
+}
+
+.year {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent-secondary);
+  opacity: 0.8;
+  margin-bottom: 1rem;
+  letter-spacing: -0.05em;
+}
+
+.itemTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+
+.itemDesc {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 768px) {
+  .milestone {
+    width: 300px;
+  }
+  .year {
+    font-size: 2.5rem;
+  }
+}
